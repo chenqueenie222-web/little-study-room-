@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小小複習室 v8.1｜雲端版</title>
+<style>
+:root{--lav:#9878c8;--lav2:#eee7fa;--ink:#51465f;--cream:#fffaf0;--pink:#f6c9d9;--green:#c9dfc5;--gold:#f5d98a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 8%,#fff 0 8%,transparent 30%),linear-gradient(135deg,#f8f3ff,#f2eafa 55%,#fff8f1);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}button{border:0;border-radius:14px;padding:10px 14px;background:var(--lav);color:white;cursor:pointer;font-weight:700}button.secondary{background:#eee7f7;color:#675783}button.danger{background:#d98298}button:disabled{opacity:.45;cursor:not-allowed}
+header{padding:14px 18px;background:#fff9;border-bottom:1px solid #e7def3;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+h1{font-size:20px;margin:0}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted{color:#9488a5;font-size:13px}.wrap{max-width:1100px;margin:auto;padding:18px}.panel{background:#ffffffed;border:1px solid #eee0f8;border-radius:24px;padding:18px;box-shadow:0 10px 30px #705a9014;margin-bottom:16px;backdrop-filter:blur(8px)}
+.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+input,select,textarea{border:1px solid #e1d7ed;border-radius:12px;padding:10px;background:#fff;color:var(--ink);width:100%}label{font-size:13px;font-weight:700;display:block;margin:8px 0 5px}.stat{background:#fbf8ff;border-radius:15px;padding:12px;min-width:105px;flex:1}.stat b{font-size:20px;display:block}.pill{border-radius:99px;background:#f1ebfa;padding:5px 10px;font-size:12px}
+#login{max-width:440px;margin:8vh auto;padding:24px}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}.tabs .active{background:#7861a4}
+/* 小鎮：完整連接的分岔道路與柔和森林場景 */
+.town{position:relative;min-height:690px;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#eaf6df 0%,#d9edcc 48%,#c5e2b5 100%);border:5px solid #fff;box-shadow:inset 0 0 45px #fff8,0 12px 28px #6b8d5a20}
+.town:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 18%,#fff9 0 3%,transparent 3.5%),radial-gradient(ellipse at 83% 30%,#fff8 0 4%,transparent 4.5%),radial-gradient(ellipse at 15% 78%,#fff8 0 4%,transparent 4.5%),radial-gradient(ellipse at 85% 84%,#fff8 0 5%,transparent 5.5%);pointer-events:none}
+.road{position:absolute;z-index:1;background:#f8e8c8;border:5px solid #e6cfa6;border-radius:32px;box-shadow:inset 0 3px 5px #fff9,0 2px 2px #b69b6d22}
+.road.main{width:94%;height:66px;left:3%;top:47%}
+.road.branch1{width:66px;height:83%;left:calc(50% - 33px);top:8%}
+.road.branch2{width:42%;height:58px;left:3%;top:72%}
+.road.branch3{width:42%;height:58px;right:3%;top:72%}
+.building{position:absolute;z-index:2;transition:transform .18s,box-shadow .18s}.building:hover{transform:translateY(-4px);box-shadow:0 7px 0 #d7c4a5,0 12px 20px #7d694533}.building{width:clamp(98px,27%,138px);min-height:112px;border-radius:23px;background:linear-gradient(150deg,#fffefa,#fff5e9);border:3px solid #fff;box-shadow:0 6px 0 #d7c4a5,0 10px 18px #7d694522;text-align:center;padding:10px 5px;color:#65536f;font-weight:800;line-height:1.35}
+.building span{display:block;font-size:36px;margin-bottom:4px}.building small{display:block;font-size:11px;font-weight:600;color:#9a829f;margin-top:3px}
+.b-food{left:3%;top:7%}.b-style{left:calc(50% - clamp(49px,13.5%,69px));top:5%}.b-furn{right:3%;top:7%}.b-study{left:3%;top:43%}.b-garden{right:3%;top:43%}.b-achieve{left:calc(50% - clamp(49px,13.5%,69px));bottom:4%}
+/* 棉花糖小鹿：奶油白身體、咖啡色小角、粉紅腮紅與閃亮眼睛 */
+.deer{position:absolute;z-index:3;left:calc(50% - 48px);top:54%;width:96px;height:132px;animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 5px 3px #806b4930);pointer-events:none}
+.deer .body{position:absolute;left:23px;top:56px;width:53px;height:57px;background:linear-gradient(145deg,#fffdf4,#f4e6ce);border:3px solid #e7d6bd;border-radius:48% 48% 42% 42%}
+.deer .head{position:absolute;left:20px;top:18px;width:59px;height:57px;background:linear-gradient(145deg,#fffef8,#f2e4ce);border:3px solid #e7d6bd;border-radius:48% 48% 45% 45%;z-index:2}
+.deer .ear{position:absolute;top:20px;width:18px;height:31px;background:#f4e5cf;border:3px solid #e7d6bd;border-radius:80% 80% 50% 50%;z-index:1}.deer .ear.left{left:15px;transform:rotate(-28deg)}.deer .ear.right{right:14px;transform:rotate(28deg)}
+.deer .antler{position:absolute;top:0;width:5px;height:25px;background:#a87950;border-radius:5px;z-index:3}.deer .antler:before,.deer .antler:after{content:"";position:absolute;width:4px;height:12px;background:#a87950;border-radius:5px;top:2px}.deer .antler:before{left:-5px;transform:rotate(-35deg)}.deer .antler:after{right:-5px;transform:rotate(35deg)}.deer .antler.left{left:34px}.deer .antler.right{right:33px}
+.deer .eye{position:absolute;top:42px;width:6px;height:8px;background:#59463f;border-radius:50%;z-index:4}.deer .eye.left{left:35px}.deer .eye.right{right:35px}.deer .shine{position:absolute;top:43px;width:2px;height:2px;background:white;border-radius:50%;z-index:5}.deer .shine.left{left:37px}.deer .shine.right{right:37px}
+.deer .blush{position:absolute;top:52px;width:11px;height:6px;background:#f4a9b8;border-radius:50%;z-index:4}.deer .blush.left{left:25px}.deer .blush.right{right:25px}.deer .nose{position:absolute;left:46px;top:53px;width:6px;height:5px;background:#b77d78;border-radius:50%;z-index:4}
+.deer .leg{position:absolute;top:105px;width:10px;height:25px;background:#f1dfc7;border:2px solid #dfc9ac;border-radius:8px;z-index:1}.deer .leg.left{left:32px}.deer .leg.right{right:31px}.deer .arm{position:absolute;top:67px;width:10px;height:25px;background:#f1dfc7;border:2px solid #dfc9ac;border-radius:8px;z-index:3}.deer .arm.left{left:17px;transform:rotate(18deg)}.deer .arm.right{right:16px;transform:rotate(-18deg)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{background:#faf7ff;border:1px solid #eee5f6;border-radius:10px;min-height:76px;padding:6px;text-align:left;color:var(--ink);font-size:12px}.day.today{outline:2px solid var(--lav)}.day.selected{background:#e9def8}.day .dot{display:block;font-size:10px;color:#8d70b9;margin-top:4px}.task{padding:10px;border:1px solid #eee6f7;border-radius:14px;margin:7px 0;display:flex;gap:8px;align-items:center;justify-content:space-between}.task.done{background:#f0f8ed;opacity:.8}.task .desc{flex:1}.modal{position:fixed;inset:0;background:#342b4480;z-index:10;display:grid;place-items:center;padding:15px}.modal>div{background:white;border-radius:22px;padding:20px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.item{border:1px solid #eee5f5;border-radius:16px;padding:12px;background:#fff;text-align:center}.item .emoji{font-size:34px}.item button{margin-top:8px;width:100%}.bar{height:9px;background:#eee8f4;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:#a88bd5}.furniture-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.furniture-slot{background:#faf6ff;border:1px dashed #cbb9e2;border-radius:12px;padding:10px;text-align:center;min-height:68px}
+@media(max-width:600px){header{padding:11px 12px}h1{font-size:18px}.panel{padding:14px;border-radius:20px}button{padding:10px 12px}.town{border-width:3px}.wrap{padding:10px}.town{min-height:690px}.building{width:29%;min-height:104px;font-size:12px}.building span{font-size:31px}.b-food{left:2%;top:7%}.b-style{left:35.5%;top:5%}.b-furn{right:2%;top:7%}.b-study{left:2%;top:43%}.b-garden{right:2%;top:43%}.b-achieve{left:35.5%;bottom:4%}.deer{left:calc(50% - 48px);top:57%}.day{min-height:65px;padding:4px;font-size:11px}.calendar{gap:3px}}
+</style>
+</head>
+<body>
+<header><div><h1>🦌 小小複習室 <span class="pill">v8.1 雲端版</span></h1><div class="muted">一起把每天的小進步收集起來</div></div><div class="row"><span id="who" class="muted"></span><button class="secondary" onclick="logout()">登出</button></div></header>
+<section id="login" class="panel">
+<h2>🌷 歡迎回到小小複習室</h2><p class="muted">使用已建立的 Firebase 電子郵件與密碼登入。你的任務和鹿鹿資料會同步到雲端。</p>
+<div id="setup"><p class="muted">首次使用請貼上 Firebase Authentication 中複製的兩組 UID。只需在這台裝置設定一次；其他裝置也要各自輸入相同 UID。</p><label>管理者 UID</label><input id="adminUidInput" autocomplete="off" placeholder="貼上管理者 UID"><label>學生 UID</label><input id="studentUidInput" autocomplete="off" placeholder="貼上學生 UID"><button style="width:100%;margin-top:10px" onclick="saveUids()">儲存兩組 UID</button></div>
+<div id="signin"><label>登入電子郵件</label><input id="loginName" type="email" autocomplete="username" placeholder="輸入已建立的電子郵件"><label>密碼</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="輸入密碼"><button class="secondary" onclick="togglePass()">顯示／隱藏密碼</button><button style="width:100%;margin-top:10px" onclick="login()">登入小鎮 ✨</button><p class="muted" id="cloudStatus">正在準備雲端連線…</p></div>
+</section>
+<main id="app" class="wrap hidden">
+<div id="adminView" class="hidden">
+<div class="panel"><div class="row between"><div><h2>📚 管理者任務管理</h2><p class="muted">安排同學每天要完成的複習內容。</p></div><span class="pill">管理者端</span></div>
+<div class="grid"><div><label>任務日期</label><input type="date" id="taskDate"></div><div><label>任務名稱</label><input id="taskTitle" placeholder="例如：數學習作 p.20～22"></div><div><label>科目</label><select id="taskSubject"><option>國文</option><option>英文</option><option>數學</option><option>自然</option><option>社會</option><option>其他</option></select></div><div><label>任務難度</label><select id="taskDifficulty"><option value="easy">簡單</option><option value="normal" selected>普通</option><option value="hard">困難</option><option value="special">特殊</option></select></div></div>
+<label>備註／考試範圍</label><textarea id="taskNote" rows="2" placeholder="補充頁數、範圍或提醒"></textarea><div class="row" style="margin-top:10px"><button onclick="addTask()">＋ 新增任務</button><button class="secondary" onclick="clearTaskForm()">清空欄位</button></div></div>
+<div class="panel"><h3>已安排任務</h3><div id="adminTasks"></div></div>
+</div>
+<div id="studentView" class="hidden">
+<div class="grid" id="stats"></div>
+<div class="panel"><div class="row between"><div><h2>🌳 可愛寵物小鎮</h2><p class="muted">點擊建築物，探索鹿鹿的小鎮！</p></div><span class="pill" id="dateLabel"></span></div>
+<div class="town">
+<div class="road main"></div><div class="road branch1"></div><div class="road branch2"></div><div class="road branch3"></div>
+<button class="building b-food" onclick="openPlace('food')"><span>🍓</span>食物店<small>補充點心</small></button>
+<button class="building b-style" onclick="openPlace('style')"><span>🎀</span>裝飾店<small>鹿鹿配件</small></button>
+<button class="building b-furn" onclick="openPlace('furniture')"><span>🪑</span>家具店<small>打造小屋</small></button>
+<button class="building b-study" onclick="openPlace('study')"><span>📚</span>學習中心<small>每日複習</small></button>
+<button class="building b-garden" onclick="openPlace('garden')"><span>🌷</span>小花園<small>看看風景</small></button>
+<button class="building b-achieve" onclick="openPlace('achieve')"><span>🏆</span>成就館<small>成長紀錄</small></button>
+<div class="deer" id="deer" aria-label="棉花糖小鹿"><i class="antler left"></i><i class="antler right"></i><i class="ear left"></i><i class="ear right"></i><i class="body"></i><i class="head"></i><i class="eye left"></i><i class="eye right"></i><i class="shine left"></i><i class="shine right"></i><i class="blush left"></i><i class="blush right"></i><i class="nose"></i><i class="arm left"></i><i class="arm right"></i><i class="leg left"></i><i class="leg right"></i></div></div></div>
+<div class="panel"><div class="row between"><h3>🏡 鹿鹿的家</h3><button class="secondary" onclick="openPlace('home')">進入小鹿之家</button></div><div id="homeSummary" class="muted"></div></div>
+</div>
+</main>
+<div id="modal" class="modal hidden" onclick="if(event.target.id==='modal')closeModal()"><div><div class="row between"><h2 id="modalTitle"></h2><button class="secondary" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyDoofvhMNgfvV5CLfPhFR0SOS5CzDcN42I",authDomain:"little-study-room.firebaseapp.com",projectId:"little-study-room",storageBucket:"little-study-room.firebasestorage.app",messagingSenderId:"9474911744",appId:"1:9474911744:web:714d151bf6b42934dcb2e5",measurementId:"G-1GQFSH0MVP"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore();
+// 請部署前將下面兩個值換成你在 Firebase Authentication 複製的 UID。
+let ADMIN_UID=localStorage.getItem("ls_admin_uid")||"";
+let STUDENT_UID=localStorage.getItem("ls_student_uid")||"";
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+const defaults={tasks:[],coins:0,xp:0,level:1,friend:10,friendLevel:1,lastFed:today(),lastDecay:today(),food:[],inventory:[],houses:['森林小屋'],activeHouse:'森林小屋',decor:{},placed:[],completed:{},foodClaim:{},achievements:[],tutorial:false};
+let data={...defaults},role=null,calDate=new Date(),selectedDate=today(),calMode='month',currentUser=null;
+function load(){return {...defaults}}
+let saveQueue=Promise.resolve();
+function save(){
+  if(!currentUser)return;
+  const uid=role==='admin'?STUDENT_UID:currentUser.uid;
+  const pet={coins:data.coins,xp:data.xp,level:data.level,friend:data.friend,friendLevel:data.friendLevel,lastFed:data.lastFed,lastDecay:data.lastDecay,food:data.food,inventory:data.inventory,houses:data.houses,activeHouse:data.activeHouse,decor:data.decor,placed:data.placed,foodClaim:data.foodClaim,achievements:data.achievements,tutorial:data.tutorial,dead:!!data.dead};
+  saveQueue=saveQueue.then(()=>db.collection('pet').doc(uid).set(pet,{merge:true}));
+  if(role==='student'){
+    Object.entries(data.completed).forEach(([taskId,done])=>{if(done)saveQueue=saveQueue.then(()=>db.collection('completions').doc(currentUser.uid).collection('items').doc(String(taskId)).set({done:true,completedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}));});
+  }
+  return saveQueue.catch(e=>{console.error(e);$('cloudStatus').textContent='雲端儲存失敗：'+e.message;alert('雲端儲存失敗，請確認網路與 Firestore 規則。')});
+}
+async function loadCloud(){
+  const snap=await db.collection('tasks').get();data.tasks=snap.docs.map(d=>({...d.data(),id:d.id}));
+  const petUid=role==='admin'?STUDENT_UID:currentUser.uid;
+  const petSnap=await db.collection('pet').doc(petUid).get();
+  data={...defaults,...(petSnap.exists?petSnap.data():{}),tasks:data.tasks,completed:{}};
+  if(role==='student'){
+    const done=await db.collection('completions').doc(currentUser.uid).collection('items').get();done.forEach(d=>{if(d.data().done)data.completed[d.id]=true});
+  }else{
+    const done=await db.collection('completions').doc(STUDENT_UID).collection('items').get();done.forEach(d=>{if(d.data().done)data.completed[d.id]=true});
+  }
+}
+function saveUids(){const a=$('adminUidInput').value.trim(),b=$('studentUidInput').value.trim();if(!a||!b||a===b){alert('請確認兩組 UID 都已填寫，而且不能相同。');return}localStorage.setItem('ls_admin_uid',a);localStorage.setItem('ls_student_uid',b);ADMIN_UID=a;STUDENT_UID=b;$('setup').classList.add('hidden');alert('UID 設定完成！現在可以登入。')}
+function togglePass(){let p=$('loginPass');p.type=p.type==='password'?'text':'password'}
+async function login(){
+  const email=$('loginName').value.trim(),password=$('loginPass').value;
+  if(!email||!password){alert('請輸入電子郵件和密碼');return}
+  if(!ADMIN_UID||!STUDENT_UID){alert('網站尚未填入管理者與學生 UID，請先完成檔案設定。');return}
+  $('cloudStatus').textContent='正在登入並同步雲端資料…';
+  try{
+    const cred=await auth.signInWithEmailAndPassword(email,password);currentUser=cred.user;
+    if(currentUser.uid===ADMIN_UID)role='admin';else if(currentUser.uid===STUDENT_UID)role='student';else{await auth.signOut();currentUser=null;throw new Error('此帳號沒有小小複習室的使用權限。')}
+    await loadCloud();$('login').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=role==='admin'?'管理者':'學生端';$('adminView').classList.toggle('hidden',role!=='admin');$('studentView').classList.toggle('hidden',role!=='student');
+    if(role==='admin'){$('taskDate').value=today();renderAdmin()}else{dailyDecay();renderStudent();if(!data.tutorial)showTutorial()}
+    $('cloudStatus').textContent='☁️ 已連線並同步';
+  }catch(e){console.error(e);$('cloudStatus').textContent='登入失敗：'+e.message;alert('登入失敗：'+e.message)}
+}
+async function logout(){try{await auth.signOut()}catch(e){}currentUser=null;role=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('who').textContent=''}
+function addTask(){let date=$('taskDate').value,title=$('taskTitle').value.trim();if(!date||!title){alert('請選日期並輸入任務名稱');return}const task={date,title,subject:$('taskSubject').value,difficulty:$('taskDifficulty').value,note:$('taskNote').value};const id='t_'+Date.now();data.tasks.push({...task,id});db.collection('tasks').doc(id).set(task).then(()=>{clearTaskForm();renderAdmin()}).catch(e=>alert('新增失敗：'+e.message))}
+function clearTaskForm(){['taskTitle','taskNote'].forEach(x=>$(x).value='')}
+function renderAdmin(){let arr=[...data.tasks].sort((a,b)=>a.date.localeCompare(b.date));$('adminTasks').innerHTML=arr.length?arr.map(t=>`<div class="task"><div class="desc"><b>${esc(t.title)}</b><div class="muted">${t.date}・${t.subject}・${diffName(t.difficulty)} ${t.note?'・'+esc(t.note):''}</div></div><button class="danger" onclick="deleteTask('${t.id}')">刪除</button></div>`).join(''):'<p class="muted">還沒有任務，新增第一個吧！</p>'}
+function deleteTask(id){if(confirm('確定刪除這項任務？')){data.tasks=data.tasks.filter(t=>String(t.id)!==id);db.collection('tasks').doc(String(id)).delete().then(renderAdmin).catch(e=>alert('刪除失敗：'+e.message))}}
+function diffName(d){return {easy:'簡單',normal:'普通',hard:'困難',special:'特殊'}[d]||'普通'}
+function dailyDecay(){let now=new Date(today()+'T00:00:00'),last=new Date((data.lastDecay||today())+'T00:00:00'),days=Math.max(0,Math.floor((now-last)/86400000));if(days){data.friend=Math.max(0,data.friend-days);data.lastDecay=today();if(data.friend===0)data.dead=true;save()}}
+function renderStudent(){ $('dateLabel').textContent=today();$('stats').innerHTML=`<div class="stat">⭐ 經驗值<b>${data.xp}</b><div class="muted">Lv.${data.level} 小鹿等級</div><div class="bar"><i style="width:${Math.min(100,data.xp/needXP(data.level)*100)}%"></i></div></div><div class="stat">💗 友好值<b>${data.friend}/100</b><div class="muted">友好 Lv.${data.friendLevel}</div><div class="bar"><i style="width:${data.friend}%"></i></div></div><div class="stat">🪙 金幣<b>${data.coins}</b></div><div class="stat">🍓 食物<b>${data.food.length}</b><div class="muted">背包庫存</div></div>`;$('homeSummary').textContent=`目前住所：${data.activeHouse}｜收藏小屋：${data.houses.length} 間`;$('deer').style.opacity=data.dead?'.55':'1';$('deer').title=data.dead?'鹿鹿需要照顧':'棉花糖小鹿'}
+function needXP(level){return Math.round(50*Math.pow(level,1.35))}
+function completeTask(id){let t=data.tasks.find(x=>String(x.id)===id);if(!t||data.completed[id])return;data.completed[id]=true;data.xp+=10;let coins=10+Math.floor(Math.random()*11);data.coins+=coins;let msg=`獲得 10 經驗值、${coins} 金幣！`;if(!data.foodClaim[t.date]){let pool=foodPool(t.difficulty);let f=pool[Math.floor(Math.random()*pool.length)];data.food.push(f);data.foodClaim[t.date]=true;msg+=`\\n還獲得了 ${f.name}！`}let leveled=[];while(data.xp>=needXP(data.level)){data.xp-=needXP(data.level);data.level++;leveled.push(data.level)}if(leveled.length)msg+=`\\n鹿鹿升級到 Lv.${data.level}！解鎖新裝飾！`;data.achievements.push('任務完成');save();renderStudent();openPlace('study');alert(msg)}
+const foods=[{name:'小草莓',emoji:'🍓',v:5,tier:'普通'},{name:'香甜蘋果',emoji:'🍎',v:5,tier:'普通'},{name:'蜂蜜餅乾',emoji:'🍪',v:10,tier:'美味'},{name:'莓果蛋糕',emoji:'🍰',v:10,tier:'美味'},{name:'星星布丁',emoji:'🍮',v:15,tier:'稀有'},{name:'彩虹馬卡龍',emoji:'🍬',v:15,tier:'稀有'},{name:'月光聖代',emoji:'🍨',v:20,tier:'特殊'}];
+function foodPool(d){if(d==='easy')return foods.slice(0,2);if(d==='normal')return foods.slice(0,4);if(d==='hard')return foods.slice(2,6);return foods.slice(4)}
+function openPlace(place){let titles={food:'🍓 食物店',style:'🎀 裝飾店',furniture:'🪑 家具店',study:'📚 學習中心',garden:'🌷 小花園',achieve:'🏆 成就館',home:'🏡 小鹿之家'};$('modalTitle').textContent=titles[place]||'小鎮';let body='';if(place==='study')body=studyHTML();if(place==='food')body=foodHTML();if(place==='style')body=shopHTML('style');if(place==='furniture')body=shopHTML('furniture');if(place==='home')body=homeHTML();if(place==='garden')body=`<p>花園裡有柔軟的草地和盛開的小花。今天也辛苦啦！🌼</p><p class="muted">小花園目前是休息與欣賞裝飾的地方。</p>`;if(place==='achieve')body=`<p>完成任務紀錄：${Object.keys(data.completed).length} 項</p><p>小屋收藏：${data.houses.length} 間</p><p>已解鎖食物：${new Set(data.food.map(x=>x.name)).size} 種</p><p>鹿鹿等級：Lv.${data.level}</p><p>友好等級：Lv.${data.friendLevel}</p>`;$('modalBody').innerHTML=body;$('modal').classList.remove('hidden')}
+function studyHTML(){let tasks=data.tasks.filter(t=>t.date===selectedDate);let d=new Date(selectedDate+'T00:00:00');let days=['日','一','二','三','四','五','六'];return `<div class="row between"><button class="secondary" onclick="shiftDate(-1)">‹ 前一天</button><b>${selectedDate}（週${days[d.getDay()]}）</b><button class="secondary" onclick="shiftDate(1)">後一天 ›</button></div><div class="row" style="margin:12px 0"><input type="date" value="${selectedDate}" onchange="selectedDate=this.value;openPlace('study')"><button class="secondary" onclick="showCalendar()">月曆</button></div>${tasks.length?tasks.map(t=>`<div class="task ${data.completed[t.id]?'done':''}"><div class="desc"><b>${esc(t.title)}</b><div class="muted">${t.subject}・${diffName(t.difficulty)} ${t.note?'・'+esc(t.note):''}</div></div>${data.completed[t.id]?'<span class="pill">已完成 ✓</span>':`<button onclick="completeTask('${t.id}')">完成</button>`}</div>`).join(''):'<p class="muted">這一天還沒有安排任務。</p>'}`}
+function shiftDate(n){let d=new Date(selectedDate+'T00:00:00');d.setDate(d.getDate()+n);selectedDate=d.toISOString().slice(0,10);openPlace('study')}
+function showCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),names=['日','一','二','三','四','五','六'];let out=`<div class="row between"><button class="secondary" onclick="moveMonth(-1)">‹</button><b>${y} 年 ${m+1} 月</b><button class="secondary" onclick="moveMonth(1)">›</button></div><div class="calendar" style="margin-top:10px">${names.map(x=>`<div class="muted" style="text-align:center">${x}</div>`).join('')}`;for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let iso=d.toISOString().slice(0,10),count=data.tasks.filter(t=>t.date===iso).length;out+=`<button class="day ${iso===today()?'today':''} ${iso===selectedDate?'selected':''}" onclick="selectedDate='${iso}';openPlace('study')">${d.getMonth()===m?d.getDate():' '} ${count?`<span class="dot">${count} 項任務</span>`:''}</button>`}out+='</div><p class="muted">點選日期查看當天任務。月曆可查看未來日期。</p>';$('modalTitle').textContent='🗓️ 複習月曆';$('modalBody').innerHTML=out;$('modal').classList.remove('hidden')}
+function moveMonth(n){calDate.setMonth(calDate.getMonth()+n);showCalendar()}
+function foodHTML(){return `<p>餵食鹿鹿可以增加友好值。普通食物 +5、美味 +10、稀有 +15、特殊 +20。</p>${data.dead?`<button onclick="revive()">💗 讓鹿鹿重新振作</button>`:''}${data.food.length?data.food.map((f,i)=>`<div class="task"><div class="desc">${f.emoji} <b>${f.name}</b><div class="muted">${f.tier}・友好值 +${f.v}</div></div><button onclick="feed(${i})" ${data.dead?'disabled':''}>餵食</button></div>`).join(''):'<p class="muted">食物袋空空的，完成每日第一個任務就能獲得食物！</p>'}`}
+function feed(i){let f=data.food[i];if(!f||data.dead)return;data.food.splice(i,1);let old=Math.floor(data.friend/20);data.friend=Math.min(100,data.friend+f.v);data.lastFed=today();data.lastDecay=today();data.dead=false;let now=Math.floor(data.friend/20);if(now>old){data.friendLevel=Math.max(data.friendLevel,Math.min(5,now+1));alert('友好等級提升！獲得一份友好獎勵 🎁')}save();renderStudent();openPlace('food')}
+function revive(){data.dead=false;data.friend=10;data.friendLevel=1;data.lastDecay=today();save();renderStudent();openPlace('food');alert('鹿鹿重新回到小鎮了！友好等級已重置。')}
+const shopItems={style:[['小花髮夾','🌸',30],['蝴蝶結','🎀',45],['柔軟圍巾','🧣',60],['星星光環','✨',100],['小背包','🎒',80]],furniture:[['奶油沙發','🛋️',70],['小圓地毯','🟠',35],['星星燈','💡',55],['花朵盆栽','🪴',40],['兔兔抱枕','🐰',45],['小書架','📚',65]]};
+function shopHTML(type){return `<p>目前金幣：🪙 ${data.coins}</p><div class="grid">${shopItems[type].map((it,i)=>`<div class="item"><div class="emoji">${it[1]}</div><b>${it[0]}</b><div class="muted">${it[2]} 金幣</div><button onclick="buy('${type}',${i})" ${data.inventory.includes(it[0])?'disabled':''}>${data.inventory.includes(it[0])?'已收藏':'購買'}</button></div>`).join('')}</div>`}
+function buy(type,i){let it=shopItems[type][i];if(data.coins<it[2]){alert('金幣不足！完成任務可以賺取金幣。');return}data.coins-=it[2];data.inventory.push(it[0]);save();renderStudent();openPlace(type)}
+const houseOptions=[['森林小屋','🏡',0],['夢幻小屋','🏠',180],['蘑菇小屋','🍄',240],['城堡小屋','🏰',500],['海邊小屋','🏖️',320]];
+function homeHTML(){return `<p>已收藏 ${data.houses.length} 間小屋。選擇目前住所：</p><div class="grid">${houseOptions.map(h=>`<div class="item"><div class="emoji">${h[1]}</div><b>${h[0]}</b><div class="muted">${data.houses.includes(h[0])?'已擁有':h[2]+' 金幣'}</div><button onclick="house('${h[0]}',${h[2]})">${data.activeHouse===h[0]?'目前住所':data.houses.includes(h[0])?'搬進去':'購買小屋'}</button></div>`).join('')}</div><hr><h3>🪑 房間家具</h3><p class="muted">點選已收藏的家具，放進房間；最多展示 8 件。</p><div class="furniture-grid">${Array.from({length:8},(_,i)=>`<div class="furniture-slot">${data.placed[i]||'空位'}</div>`).join('')}</div><div class="row" style="margin-top:10px">${data.inventory.filter(x=>shopItems.furniture.some(y=>y[0]===x)).map(x=>`<button class="secondary" onclick="placeFurniture('${x}')">${x} 放置</button>`).join('')}</div>`}
+function house(name,cost){if(!data.houses.includes(name)){if(data.coins<cost){alert('金幣不足！');return}data.coins-=cost;data.houses.push(name)}data.activeHouse=name;save();renderStudent();openPlace('home')}
+function placeFurniture(name){if(data.placed.length>=8){alert('房間展示位置已滿，可以先收起一件家具。');return}data.placed.push(name);save();openPlace('home')}
+function showTutorial(){ $('modalTitle').textContent='🦌 鹿鹿的新手小導覽';$('modalBody').innerHTML=`<p>嗨！歡迎來到小小複習室！我是住在這裡的小鹿。</p><p>⭐ 完成任務可以獲得經驗值，讓我升級並解鎖裝飾。</p><p>💗 記得餵我食物，友好值會隨著日子慢慢下降。</p><p>🪙 金幣可以在商店買配件、家具和小屋。</p><p>📚 到學習中心查看月曆和每日複習任務。</p><button onclick="data.tutorial=true;save();closeModal()">開始探索！</button>`;$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+if(ADMIN_UID&&STUDENT_UID){$('setup').classList.add('hidden');$('adminUidInput').value=ADMIN_UID;$('studentUidInput').value=STUDENT_UID}$('cloudStatus').textContent='☁️ Firebase 已初始化，請使用已建立的帳號登入。';
+</script>
+</body></html>
